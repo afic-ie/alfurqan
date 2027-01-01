@@ -1,0 +1,8 @@
+/* The Ramadan colours, shared by the printed Ramadan page and the TV screen.
+   Change them here and both follow. */
+.page[data-ramadan], body.tv-body[data-ramadan] {
+  --navy: #0b4a34; --navy-deep: #052e20; --blue: #0f7a52; --blue-bright: #14996a;
+  --accent: #4fd1a0; --accent-soft: #b9ecd6; --tint: #e9f6ef; --tint-2: #dcf0e5;
+  --fri: #d2ebdd; --fri-j: #abdac2; --line: #c5dacf; --line-col: #88a898; --table-ink: #17281f;
+  --night: #02150e;
+}
