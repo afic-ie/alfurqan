@@ -372,13 +372,15 @@ dialog select { padding: 7px 9px; border: 1px solid var(--line); border-radius: 
 
   /* Safari and every iPhone browser ignore `@page { margin: 0 }` and print
      inside their own margins, so a full A4 sheet spills onto a second page.
-     Print the sheet at 86% there: 181mm x 255mm, inside those margins. */
+     There the sheet drops its own 7mm margin (196mm x 283mm) and prints at
+     86%: 169mm x 243mm. */
   .apple-print .pages .page-wrap {
-    width: calc(210mm * 0.86); height: calc(297mm * 0.86); margin: 0 auto; overflow: hidden;
+    width: calc(196mm * 0.86); height: calc(283mm * 0.86); margin: 0 auto; overflow: hidden;
     break-inside: avoid; break-after: page; page-break-after: always;
   }
   .apple-print .pages .page-wrap:last-child { break-after: auto; page-break-after: auto; }
   .apple-print .pages .page-wrap .page {
+    width: 196mm; height: 283mm; padding: 0;
     transform: scale(0.86); transform-origin: top left; break-after: auto; page-break-after: auto;
   }
 }
