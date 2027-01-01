@@ -22,10 +22,10 @@ self.addEventListener('fetch', (e) => {
         if (res.ok) cache.put(req, res.clone());
         return res;
       } catch {
-        return (await cache.match(req, { ignoreSearch: true })) || (req.mode === 'navigate' ? (await cache.match(new URL('./', url).href)) : null) || new Response('Offline', { status: 503 });
+        return (await cache.match(req, { ignoreSearch: true, ignoreVary: true })) || (req.mode === 'navigate' ? (await cache.match(new URL("./", url).href, { ignoreVary: true })) : null) || new Response('Offline', { status: 503 });
       }
     }
-    const cached = await cache.match(req, { ignoreSearch: true });
+    const cached = await cache.match(req, { ignoreSearch: true, ignoreVary: true });
     const refresh = fetch(req).then((res) => { if (res.ok) cache.put(req, res.clone()); return res; }).catch(() => null);
     return cached || (await refresh) || new Response('Offline', { status: 503 });
   }));
