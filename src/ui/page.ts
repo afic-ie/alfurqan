@@ -35,6 +35,11 @@ export function brandNames(name: string, arabic: string): string {
 </svg>`;
 }
 
+// Apple's browsers ignore the page margin set in app.css; this turns on the smaller print size.
+if (typeof navigator !== 'undefined' && navigator.vendor?.startsWith('Apple')) {
+  document.documentElement.classList.add('apple-print');
+}
+
 /**
  * Sizes each brand-name line so its natural width fills the SVG (up to the
  * line's data-max scale), then again once web fonts have loaded.
