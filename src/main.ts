@@ -20,6 +20,13 @@ import { getToken, publish, PublishError, setToken, TARGET, TOKEN_HELP_URL } fro
 // ---------- state ----------
 const state: Saved & { y: number; m: number; months: number; view: 'months' | 'ramadan' } = await (async () => {
   const s = hasSaved() ? load() : await loadPublished('../');
+  // A browser with older saved settings would publish these blank and wipe them.
+  if (hasSaved()) {
+    const { ramadan } = (await loadPublished('../')).config;
+    s.config.ramadan.start ||= ramadan.start;
+    s.config.ramadan.iftarContacts ||= ramadan.iftarContacts;
+    s.config.ramadan.iftarCost ||= ramadan.iftarCost;
+  }
   const t = today();
   // Timetables are made two months at a time (Jan-Feb, Mar-Apr, ...):
   // start on the next block after the current one.
