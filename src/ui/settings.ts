@@ -126,6 +126,8 @@ ${check('Eid confirmed', 'ramadan.eidConfirmed', c.ramadan.eidConfirmed)}
 ${text('Eid prayer time(s)', 'ramadan.eidPrayer', c.ramadan.eidPrayer, 'e.g. 8:00 am and 9:30 am')}
 ${text('Eid prayer venue', 'ramadan.eidVenue', c.ramadan.eidVenue)}
 ${text('Zakat-ul-Fitr', 'ramadan.zakatFitr', c.ramadan.zakatFitr, 'e.g. €10 per person')}
+${text('Iftar sponsor contacts', 'ramadan.iftarContacts', c.ramadan.iftarContacts, 'Name and number, separated by commas')}
+${text('Iftar cost', 'ramadan.iftarCost', c.ramadan.iftarCost, 'e.g. €400 per day')}
 ${text('Taraweeh', 'ramadan.taraweeh', c.ramadan.taraweeh, 'Website and TV only, e.g. “after Isha jamaat”.')}
 </div>
 ${text('Extra note on the Ramadan timetable (optional)', 'ramadan.note', c.ramadan.note, 'e.g. “For sponsoring Iftar contact …”')}

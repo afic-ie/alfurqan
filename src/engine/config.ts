@@ -103,6 +103,10 @@ export interface RamadanInfo {
   ishaEarliest: string;
   firstWeekFromFriday: boolean;
   khutbah: string;
+  /** Who to ring to sponsor an iftar, comma separated. Empty hides the box. */
+  iftarContacts: string;
+  /** e.g. "€400 per day". */
+  iftarCost: string;
 }
 
 /** When a hadith category is shown on the TV. */
@@ -190,7 +194,7 @@ export const DEFAULT_CONFIG: Config = {
   ],
   ramadan: {
     start: '', startConfirmed: false, eid: '', eidConfirmed: false,
-    eidPrayer: '', eidVenue: '', zakatFitr: '', taraweeh: '', note: '',
+    eidPrayer: '', eidVenue: '', zakatFitr: '', taraweeh: '', note: '', iftarContacts: '', iftarCost: '',
     fajrGap: 10, ishaEarliest: '20:00', firstWeekFromFriday: true, khutbah: '13:30',
   },
   hadith: { enabled: true, everyMin: 15, showSec: 30, quietBefore: 10, quietAfter: 20, hidden: [], custom: [], schedule: {} },

@@ -35,6 +35,11 @@ export const IFTAR_DUA = {
   ref: 'Abu Dawud 2357',
 };
 
+export const IFTAR_HADITH = {
+  en: 'The Messenger of Allah ﷺ said: “Whoever gives iftar to a fasting person will have a reward like his, without that detracting from the reward of the fasting person in the slightest.”',
+  ref: 'Tirmidhi',
+};
+
 export const ZAKAT_HADITH = {
   en: 'Ibn ʿAbbas (may Allah be pleased with him) said: The Messenger of Allah ﷺ enjoined Zakat-ul-Fitr as a purification for the fasting person from idle talk and obscenity, and as food for the poor. Whoever pays it before the Eid prayer, it is an accepted zakat; whoever pays it after the prayer, it is ordinary charity.',
   ref: 'Abu Dawud 1609 · Ibn Majah 1827',
@@ -82,14 +87,18 @@ export function renderRamadan(config: Config, overrides: Overrides): string | nu
   </thead>
   <tbody class="rows-${rows.length + rows.filter((x) => x.clockChange).length}">${body}</tbody>
 </table>`;
-  const { eidPrayer, eidVenue, zakatFitr } = config.ramadan;
-  const eidBox = eidPrayer || eidVenue ? `<div class="ram-box ram-eid">
-    <div class="ram-box-title">Eid al-Fitr</div>
+  const { eidPrayer, eidVenue, zakatFitr, iftarCost } = config.ramadan;
+  const contacts = config.ramadan.iftarContacts.split(',').map((c) => c.trim()).filter(Boolean);
+  const iftar = contacts.length ? `<div class="ram-box-title">Iftar arrangements${iftarCost ? ` · ${esc(iftarCost)}` : ''}</div>
+    <div class="ram-en">${esc(IFTAR_HADITH.en)} <span class="ref">(${IFTAR_HADITH.ref})</span></div>
+    <div class="ram-en ram-ask"><strong>To sponsor an iftar, please contact:</strong></div>
+    ${contacts.map((c) => `<div class="ram-contact">${esc(c)}</div>`).join('')}` : '';
+  const eid = eidPrayer || eidVenue ? `<div class="ram-box-title">Eid al-Fitr</div>
     ${eidPrayer ? `<div class="ram-en"><strong>Eid prayer</strong> ${esc(eidPrayer)}</div>` : ''}
     ${eidVenue ? `<div class="ram-en">${esc(eidVenue)}</div>` : ''}
-    ${zakatFitr ? `<div class="ram-en">Zakat-ul-Fitr before the Eid prayer</div>` : ''}
-  </div>` : '';
-  const extra = `<div class="ram-extra${eidBox ? '' : ' no-eid'}">
+    ${zakatFitr ? `<div class="ram-en">Zakat-ul-Fitr before the Eid prayer</div>` : ''}` : '';
+  const third = iftar || eid ? `<div class="ram-box">${iftar}${eid}</div>` : '';
+  const extra = `<div class="ram-extra${third ? '' : ' two'}">
   <div class="ram-box ram-dua">
     <div class="ram-box-title">Dua when breaking the fast</div>
     <div class="ram-ar" lang="ar" dir="rtl">${IFTAR_DUA.ar}</div>
@@ -99,7 +108,7 @@ export function renderRamadan(config: Config, overrides: Overrides): string | nu
     <div class="ram-box-title">Zakat-ul-Fitr${config.ramadan.zakatFitr ? ` · ${esc(config.ramadan.zakatFitr)}` : ''}</div>
     <div class="ram-en">${esc(ZAKAT_HADITH.en)} <span class="ref">(${ZAKAT_HADITH.ref})</span></div>
   </div>
-  ${eidBox}
+  ${third}
 </div>`;
   const head = {
     title: 'Ramadan',
