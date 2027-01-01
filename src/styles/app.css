@@ -369,4 +369,16 @@ dialog select { padding: 7px 9px; border: 1px solid var(--line); border-radius: 
   .page { box-shadow: none; break-after: page; page-break-after: always; }
   .page-wrap:last-child .page { break-after: auto; page-break-after: auto; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  /* Safari and every iPhone browser ignore `@page { margin: 0 }` and print
+     inside their own margins, so a full A4 sheet spills onto a second page.
+     Print the sheet at 86% there: 181mm x 255mm, inside those margins. */
+  .apple-print .pages .page-wrap {
+    width: calc(210mm * 0.86); height: calc(297mm * 0.86); margin: 0 auto; overflow: hidden;
+    break-inside: avoid; break-after: page; page-break-after: always;
+  }
+  .apple-print .pages .page-wrap:last-child { break-after: auto; page-break-after: auto; }
+  .apple-print .pages .page-wrap .page {
+    transform: scale(0.86); transform-origin: top left; break-after: auto; page-break-after: auto;
+  }
 }
