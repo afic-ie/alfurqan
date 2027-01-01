@@ -14,7 +14,7 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   const url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin) return;
-  const networkFirst = req.mode === 'navigate' || url.pathname.endsWith('/data/published.json') || url.pathname.endsWith('.webmanifest');
+  const networkFirst = req.mode === 'navigate' || url.pathname.endsWith('/data/published.json') || url.pathname.endsWith('.webmanifest') || url.pathname.endsWith('.pdf');
   e.respondWith(caches.open(CACHE).then(async (cache) => {
     if (networkFirst) {
       try {

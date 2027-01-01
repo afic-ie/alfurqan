@@ -74,7 +74,8 @@ app.innerHTML = `
     <button type="button" data-action="ramadan" id="ramadan-btn">Ramadan</button>
     <button type="button" data-action="adjust">Adjust jamaat</button>
     <button type="button" data-action="settings">Settings</button>
-    <button type="button" class="primary" data-action="print">Print / Save PDF</button>
+    <button type="button" class="primary" data-action="download">Download PDF</button>
+    <button type="button" data-action="print">Print</button>
     <button type="button" class="publish" data-action="publish">Publish</button>
   </div>
 </div>
@@ -175,6 +176,24 @@ function shiftMonth(n: number) {
   state.m = m;
   state.y = y;
   renderPages();
+}
+
+// ---------- ready-made PDF ----------
+// Built by scripts/pdfs.mjs on each publish: pairs of months, plus Ramadan.
+async function downloadPdf() {
+  const first = state.m % 2 === 1 ? state.m : state.m - 1;
+  const ramadan = state.view === 'ramadan';
+  const name = ramadan ? 'ramadan' : `${state.y}-${String(first).padStart(2, '0')}`;
+  const label = ramadan ? 'Ramadan' : `${MONTH_NAMES[first - 1]} and ${MONTH_NAMES[first]} ${state.y}`;
+  const res = await fetch(`../pdf/${name}.pdf`, { cache: 'no-cache' }).catch(() => null);
+  if (!res?.ok || !res.headers.get('content-type')?.includes('pdf')) return toast(`No ready-made PDF for ${label} yet. Use “Print” instead.`);
+  const url = URL.createObjectURL(await res.blob());
+  const a = Object.assign(document.createElement('a'), { href: url, download: `Al-Furqan ${label}.pdf` });
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  const pub = await loadPublished('../');
+  const changed = JSON.stringify([pub.config, pub.overrides]) !== JSON.stringify([state.config, state.overrides]);
+  toast(changed ? 'Downloaded the published times. Your unpublished changes are not in it.' : `Downloading ${label}`);
 }
 
 // ---------- jamaat editor ----------
@@ -383,6 +402,7 @@ app.addEventListener('click', (e) => {
       void loadPublished('../').then((p) => { state.config = p.config; state.overrides = p.overrides; refresh(); toast('Loaded the published version.'); });
     }
   }
+  else if (a === 'download') void downloadPdf();
   else if (a === 'print-now') { printHelp.close(); setTimeout(() => window.print(), 50); }
   else if (a === 'close-dialog') (btn.closest('dialog') as HTMLDialogElement).close();
   else if (a === 'settings') { renderDrawer(); drawer.hidden = false; document.body.classList.add('drawer-open'); }

@@ -22,7 +22,7 @@
   --muted: #5f6b84;
   --line: #c6cfdd;         /* row lines */
   --line-col: #8c98b3;     /* column lines */
-  --en: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --en: 'Manrope', 'Amiri', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --head: 'Outfit', 'Manrope', system-ui, sans-serif;
   --brand: 'Montserrat', 'Outfit', system-ui, sans-serif;
   --table-ink: #1c2333;
