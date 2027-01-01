@@ -170,8 +170,7 @@ dialog code { background: var(--tint); padding: 0 4px; border-radius: 4px; font-
 .page[data-ramadan] .tt tbody.rows-31 td { height: 5.05mm; }
 .page[data-ramadan] .tt tr.notice td { height: 4.6mm; }
 .ram-extra { display: grid; grid-template-columns: 1.05fr 1.35fr 0.8fr; gap: 2.5mm; margin: 2mm 1.2mm 0; }
-.ram-eid-date { font-family: var(--head); font-weight: 700; font-size: 9.5pt; color: var(--navy); line-height: 1.2; margin-bottom: 0.6mm; }
-.ram-eid-date small { display: block; font-size: 6.4pt; font-weight: 600; color: var(--gold-deep); text-transform: uppercase; letter-spacing: 0.06em; }
+.ram-extra.no-eid { grid-template-columns: 1fr 1.6fr; }
 .ram-eid .ram-en { font-size: 7.2pt; }
 .ram-box { border: 0.3mm solid var(--gold); border-radius: 1.5mm; padding: 1.6mm 2.4mm; background: #fff; }
 .ram-box-title { font-family: var(--head); font-weight: 700; font-size: 8.2pt; color: var(--navy); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 0.6mm; }
@@ -271,6 +270,17 @@ dialog code { background: var(--tint); padding: 0 4px; border-radius: 4px; font-
 .tt tr.today td.j, .tt tr.today:nth-child(even) td.j, .tt tr.today.fri td.j { background: var(--today-j); }
 .tt tr.today td.date { box-shadow: inset 0.8mm 0 0 var(--gold-deep); }
 .tt tr.today td.date .dn, .tt tr.today td.date .wd { color: var(--navy-deep); font-weight: 800; }
+
+/* Ramadan is printed in green, so it is not mistaken for a monthly timetable */
+.page[data-ramadan] {
+  --navy: #0b4a34; --navy-deep: #052e20; --blue: #0f7a52; --blue-bright: #14996a;
+  --accent: #4fd1a0; --accent-soft: #b9ecd6; --tint: #e9f6ef; --tint-2: #dcf0e5;
+  --fri: #d2ebdd; --fri-j: #abdac2; --line: #c5dacf; --line-col: #88a898; --table-ink: #17281f;
+}
+.page[data-ramadan] .tt th.sub:not(.j) { color: #34493f; }
+.page[data-ramadan] .tt th.sub.j, .page[data-ramadan] .tt th.sub.j:not(:last-child) { border-left-color: #a3c2b3; }
+.page[data-ramadan] .tt td.j { border-left-color: #a3c2b3; }
+.page[data-ramadan] .tt tr:nth-child(even):not(.fri):not(.clock):not(.today) td:not(.j) { background-color: rgb(15 122 82 / 0.035); }
 
 /* ---------------- screen-only affordances ---------------- */
 @media screen {

@@ -5,8 +5,8 @@
 import type { Config } from '../engine/config';
 import { ramadanDates, type RamadanDates } from '../engine/ramadan';
 import { buildDay, type DayRow, type Overrides } from '../engine/timetable';
-import { addDays, DAY_NAMES, MONTH_NAMES, fmt12, fmt12ampm, iso, today, type Ymd } from '../engine/time';
-import { clockBanner, footerNotes, longDate, pageFrame, prayerCells, prayerHead, rowClass, type Col } from './page';
+import { addDays, MONTH_NAMES, fmt12, fmt12ampm, iso, today, type Ymd } from '../engine/time';
+import { clockBanner, footerNotes, pageFrame, prayerCells, prayerHead, rowClass, type Col } from './page';
 
 const DAY_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
@@ -82,8 +82,14 @@ export function renderRamadan(config: Config, overrides: Overrides): string | nu
   </thead>
   <tbody class="rows-${rows.length + rows.filter((x) => x.clockChange).length}">${body}</tbody>
 </table>`;
-  const eidDay = DAY_NAMES[new Date(Date.UTC(r.eid.y, r.eid.m - 1, r.eid.d)).getUTCDay()];
-  const extra = `<div class="ram-extra">
+  const { eidPrayer, eidVenue, zakatFitr } = config.ramadan;
+  const eidBox = eidPrayer || eidVenue ? `<div class="ram-box ram-eid">
+    <div class="ram-box-title">Eid al-Fitr</div>
+    ${eidPrayer ? `<div class="ram-en"><strong>Eid prayer</strong> ${esc(eidPrayer)}</div>` : ''}
+    ${eidVenue ? `<div class="ram-en">${esc(eidVenue)}</div>` : ''}
+    ${zakatFitr ? `<div class="ram-en">Zakat-ul-Fitr before the Eid prayer</div>` : ''}
+  </div>` : '';
+  const extra = `<div class="ram-extra${eidBox ? '' : ' no-eid'}">
   <div class="ram-box ram-dua">
     <div class="ram-box-title">Dua when breaking the fast</div>
     <div class="ram-ar" lang="ar" dir="rtl">${IFTAR_DUA.ar}</div>
@@ -93,13 +99,7 @@ export function renderRamadan(config: Config, overrides: Overrides): string | nu
     <div class="ram-box-title">Zakat-ul-Fitr${config.ramadan.zakatFitr ? ` · ${esc(config.ramadan.zakatFitr)}` : ''}</div>
     <div class="ram-en">${esc(ZAKAT_HADITH.en)} <span class="ref">(${ZAKAT_HADITH.ref})</span></div>
   </div>
-  <div class="ram-box ram-eid">
-    <div class="ram-box-title">Eid al-Fitr</div>
-    <div class="ram-eid-date">${r.eidConfirmed ? '' : '<small>Expected</small>'}${eidDay} ${longDate(r.eid).replace(/^\w+ /, '')} ${r.eid.y}</div>
-    ${config.ramadan.eidPrayer ? `<div class="ram-en"><strong>Eid prayer</strong> ${esc(config.ramadan.eidPrayer)}</div>` : ''}
-    ${config.ramadan.eidVenue ? `<div class="ram-en">${esc(config.ramadan.eidVenue)}</div>` : ''}
-    ${config.ramadan.zakatFitr ? `<div class="ram-en">Zakat-ul-Fitr before the Eid prayer</div>` : ''}
-  </div>
+  ${eidBox}
 </div>`;
   const head = {
     title: 'Ramadan',
