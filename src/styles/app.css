@@ -93,7 +93,7 @@ dialog code { background: var(--tint); padding: 0 4px; border-radius: 4px; font-
 
 /* ---------------- the A4 timetable page ---------------- */
 .page {
-  width: 210mm; height: 297mm; padding: 7mm;
+  width: 210mm; height: 297mm; padding: 5mm;
   background: var(--paper);
   position: relative; overflow: hidden;
   font-size: 9.5pt;
@@ -104,7 +104,7 @@ dialog code { background: var(--tint); padding: 0 4px; border-radius: 4px; font-
   border: 0.55mm solid var(--gold);
   outline: 0.2mm solid var(--gold); outline-offset: -1.7mm;
   border-radius: 1.5mm;
-  padding: 3.4mm;
+  padding: 2mm;
   position: relative;
 }
 .corner { position: absolute; width: 13mm; height: 13mm; pointer-events: none; }
@@ -117,17 +117,17 @@ dialog code { background: var(--tint); padding: 0 4px; border-radius: 4px; font-
 /* header */
 .head {
   display: flex; justify-content: space-between; align-items: center; gap: 6mm;
-  padding: 3mm 5mm;
+  padding: 2mm 5mm;
   color: #fff;
   background: var(--pattern-dark), linear-gradient(135deg, var(--blue) 0%, var(--navy) 55%, var(--navy-deep) 100%);
   border-radius: 1.5mm;
-  min-height: 27mm;
+  min-height: 24mm;
   box-shadow: inset 0 0 0 0.35mm var(--gold), inset 0 0 0 0.9mm var(--navy-deep), inset 0 0 0 1.1mm var(--gold-soft);
   margin: 1.2mm 1.2mm 0;
 }
 .brand { display: flex; align-items: center; gap: 4mm; }
 .logo {
-  width: 21mm; height: 21mm; flex: none;
+  width: 20mm; height: 20mm; flex: none;
   display: grid; place-items: center;
   border-radius: 50%; background: #fff; color: var(--blue);
   box-shadow: 0 0 0 0.22mm var(--gold);
@@ -147,19 +147,24 @@ dialog code { background: var(--tint); padding: 0 4px; border-radius: 4px; font-
 .month-hijri { font-size: 9pt; opacity: 0.9; margin-top: 0.8mm; }
 .month-hijri-ar { font-family: 'Cairo', var(--ar); font-size: 10.5pt; font-weight: 700; color: var(--gold-soft); letter-spacing: 0.02em; }
 
-.rule { display: flex; align-items: center; gap: 2mm; margin: 1.8mm 1.2mm 1.2mm; }
+.rule { display: flex; align-items: center; gap: 2mm; margin: 1.2mm 1.2mm 0.6mm; }
 .rule::before, .rule::after { content: ''; flex: 1; height: 0.3mm; background: linear-gradient(90deg, transparent, var(--gold) 20%, var(--gold) 80%, transparent); }
 .rule-dot { width: 1.2mm; height: 1.2mm; background: var(--gold); transform: rotate(45deg); }
 
 /* table */
-.tt { width: calc(100% - 2.4mm); margin: 0 1.2mm; border-collapse: separate; border-spacing: 0; table-layout: fixed; font-variant-numeric: tabular-nums; }
+.tt { width: calc(100% - 1.2mm); margin: 0 0.6mm; border-collapse: separate; border-spacing: 0; table-layout: fixed; font-variant-numeric: tabular-nums; }
 .c-date { width: 21mm; }
 .c-rd { width: 9mm; }
+/* Ramadan dates carry a month name too, so that column is wider */
+.tt.ramadan-tt .c-rd { width: 7.5mm; }
+.tt.ramadan-tt .c-date { width: 25mm; }
+.tt.ramadan-tt td.date .dn { width: 5mm; }
 .tt td.rd { font-family: var(--head); font-weight: 800; color: var(--gold-deep); font-size: 10pt; }
 .tt td.date .mo { font-size: 6pt; font-weight: 700; color: var(--gold-deep); text-transform: uppercase; letter-spacing: 0.05em; margin-right: 1mm; vertical-align: 0.6mm; }
 .tt th .sub-note { display: block; font-size: 6.4pt; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 0.3mm; }
 /* the Ramadan page has an extra block above the footer, so its rows are tighter */
 .page[data-ramadan] .tt td { height: 5.2mm; font-size: 10.2pt; }
+.page[data-ramadan] .tt td.a, .page[data-ramadan] .tt td.j { font-size: 11pt; }
 .page[data-ramadan] .tt tbody.rows-28 td, .page[data-ramadan] .tt tbody.rows-30 td { height: 5.2mm; }
 .page[data-ramadan] .tt tbody.rows-29 td { height: 5.4mm; }
 .page[data-ramadan] .tt tbody.rows-31 td { height: 5.05mm; }
@@ -173,7 +178,7 @@ dialog code { background: var(--tint); padding: 0 4px; border-radius: 4px; font-
 .ram-ar { font-family: var(--ar); font-size: 12pt; color: var(--navy-deep); line-height: 1.5; text-align: center; margin: 0.4mm 0 0.8mm; }
 .ram-en { font-size: 7.1pt; line-height: 1.38; color: var(--table-ink); }
 .ram-en .ref { color: var(--muted); font-weight: 600; white-space: nowrap; }
-.c-hijri { width: 14mm; }
+.c-hijri { width: 12.5mm; }
 .tt th { font-weight: 600; color: var(--navy); padding: 0; }
 .tt thead tr:first-child th { padding-top: 1mm; }
 .tt th.pr { vertical-align: bottom; padding-bottom: 0.6mm; }
@@ -188,11 +193,12 @@ dialog code { background: var(--tint); padding: 0 4px; border-radius: 4px; font-
 .tt thead tr:last-child th, .tt thead th[rowspan] { border-bottom: 0.5mm solid var(--navy); }
 .tt tbody tr:last-child td { border-bottom: 0.4mm solid var(--line-col); }
 
-.tt td { text-align: center; padding: 0; height: 6.3mm; border-bottom: 0.2mm solid var(--line); white-space: nowrap; font-size: 10.6pt; }
-.tt tbody.rows-28 td { height: 7mm; }
-.tt tbody.rows-29 td { height: 6.75mm; }
-.tt tbody.rows-30 td { height: 6.5mm; }
-.tt tbody.rows-32 td { height: 6.05mm; }
+.tt td { text-align: center; padding: 0; height: var(--row, 6.75mm); border-bottom: 0.2mm solid var(--line); white-space: nowrap; font-size: 10.6pt; line-height: 1.05; }
+.tt td.a, .tt td.j { font-size: 12pt; }
+.tt tbody.rows-28 { --row: 7.45mm; }
+.tt tbody.rows-29 { --row: 7.2mm; }
+.tt tbody.rows-30 { --row: 6.95mm; }
+.tt tbody.rows-32 { --row: 6.5mm; }
 .tt tbody.rows-32 tr.notice td { height: 4.8mm; }
 .tt td.date { text-align: left; padding-left: 1.5mm; }
 .tt td.date .dn { display: inline-block; width: 6mm; font-weight: 700; color: var(--navy); vertical-align: baseline; }
@@ -214,7 +220,7 @@ dialog code { background: var(--tint); padding: 0 4px; border-radius: 4px; font-
 .tt th.pr.d:first-child { border-left: none; }
 .tt th.pr:last-child { border-right: 0.3mm solid var(--line-col); }
 .tt td.chg::before {
-  content: ''; position: absolute; left: 0.9mm; top: 50%; width: 0; height: 0; margin-top: -1.05mm;
+  content: ''; position: absolute; left: 0.5mm; top: 50%; width: 0; height: 0; margin-top: -1.05mm;
   border-left: 1.25mm solid transparent; border-right: 1.25mm solid transparent;
 }
 .tt td.chg.up::before { border-bottom: 2.1mm solid var(--mark); }
@@ -372,15 +378,23 @@ dialog select { padding: 7px 9px; border: 1px solid var(--line); border-radius: 
 
   /* Safari and every iPhone browser ignore `@page { margin: 0 }` and print
      inside their own margins, so a full A4 sheet spills onto a second page.
-     There the sheet drops its own 7mm margin (196mm x 283mm) and prints at
-     86%: 169mm x 243mm. */
+     Their printable area is about 190mm x 250mm, shorter than A4 in shape,
+     so the sheet is laid out at 198mm x 256mm with tighter rows and prints
+     at 95.5%: 189mm x 244mm. */
   .apple-print .pages .page-wrap {
-    width: calc(196mm * 0.86); height: calc(283mm * 0.86); margin: 0 auto; overflow: hidden;
+    width: calc(198mm * 0.955); height: calc(256mm * 0.955); margin: 0 auto; overflow: hidden;
     break-inside: avoid; break-after: page; page-break-after: always;
   }
   .apple-print .pages .page-wrap:last-child { break-after: auto; page-break-after: auto; }
   .apple-print .pages .page-wrap .page {
-    width: 196mm; height: 283mm; padding: 0;
-    transform: scale(0.86); transform-origin: top left; break-after: auto; page-break-after: auto;
+    width: 198mm; height: 256mm; padding: 0;
+    transform: scale(0.955); transform-origin: top left; break-after: auto; page-break-after: auto;
   }
+  /* the Ramadan page has more on it, so it is laid out taller and scaled a little more */
+  .apple-print .pages .page-wrap .page[data-ramadan] { height: 268mm; margin-left: 4.2mm; transform: scale(0.912); }
+  .apple-print .page .tt tbody { --row: 5.8mm; }
+  .apple-print .page .tt tbody.rows-28 { --row: 6.4mm; }
+  .apple-print .page .tt tbody.rows-29 { --row: 6.2mm; }
+  .apple-print .page .tt tbody.rows-30 { --row: 6mm; }
+  .apple-print .page .tt tbody.rows-32 { --row: 5.55mm; }
 }
