@@ -5,7 +5,7 @@ import { cloneConfig, DEFAULT_CONFIG, JAMAAT_PRAYERS, type JamaatPrayer } from '
 import { ruleJamaat, weekDays } from './engine/jamaat';
 import { applyJamaat, countEdits, daysBetween } from './engine/overrides';
 import { buildDay } from './engine/timetable';
-import { daysInMonth, MONTH_NAMES, fmt12ampm, fmt24, iso, parseIso, parseTime, today, ymd } from './engine/time';
+import { addDays, daysInMonth, MONTH_NAMES, fmt12ampm, fmt24, iso, parseIso, parseTime, today, ymd } from './engine/time';
 import { starPattern } from './ui/art';
 import { fitBrandNames, renderMonth } from './ui/page';
 import { renderRamadan } from './ui/ramadan';
@@ -118,8 +118,11 @@ function renderPages() {
   const out: string[] = [];
   const ram = state.view === 'ramadan' ? renderRamadan(state.config, state.overrides) : null;
   if (ram) {
-    out.push(`<div class="page-wrap">${ram}</div>`);
-    document.title = `${state.config.mosque.name} – Ramadan ${ramadanDates(state.config)?.year ?? ''}`;
+    const dates = ramadanDates(state.config)!;
+    // Printed as a pair: Ramadan, then the whole month in which it ends.
+    const last = addDays(dates.eid, -1);
+    out.push(`<div class="page-wrap">${ram}</div>`, `<div class="page-wrap">${renderMonth(last.y, last.m, state.config, state.overrides)}</div>`);
+    document.title = `${state.config.mosque.name} – Ramadan ${dates.year}`;
   } else {
     state.view = 'months';
     let y = state.y;
