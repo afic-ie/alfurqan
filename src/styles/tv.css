@@ -1,3 +1,4 @@
+@import './ramadan-theme.css';
 /* TV display. Sizes are in viewport units so it fits any screen; designed for 16:9 landscape. */
 :root {
   --navy: #0a1f5c; --navy-deep: #06143f; --blue: #1547c2; --blue-bright: #1e6fe8;
@@ -51,7 +52,7 @@ body.tv-body { font-family: var(--en); color: var(--ink); background: var(--patt
 .tv-ticker span { display: inline-block; padding-left: 100vw; animation: ticker 28s linear infinite; }
 @keyframes ticker { to { transform: translateX(-100%); } }
 
-.tv-overlay { position: fixed; inset: 0; display: grid; place-items: center; background: var(--pattern-dark), linear-gradient(160deg, var(--navy-deep), #03091f); z-index: 10; }
+.tv-overlay { position: fixed; inset: 0; display: grid; place-items: center; background: var(--pattern-dark), linear-gradient(160deg, var(--navy-deep), var(--night, #03091f)); z-index: 10; }
 .tv-overlay[hidden] { display: none; }
 .ov-in { text-align: center; }
 .ov-ar { font-family: var(--ar-brand); font-size: 20vh; color: var(--gold-soft); line-height: 1.1; }
@@ -61,7 +62,7 @@ body.tv-body { font-family: var(--en); color: var(--ink); background: var(--patt
 .ov-time { font-family: var(--head); font-size: 6vh; color: var(--gold-soft); margin-top: 2vh; }
 
 /* hadith slot */
-.tv-hadith { position: fixed; inset: 0; display: grid; place-items: center; padding: 6vh 8vw; background: var(--pattern-dark), linear-gradient(160deg, var(--navy), var(--navy-deep) 70%, #03091f); z-index: 9; animation: hd-in 0.6s ease-out; }
+.tv-hadith { position: fixed; inset: 0; display: grid; place-items: center; padding: 6vh 8vw; background: var(--pattern-dark), linear-gradient(160deg, var(--navy), var(--navy-deep) 70%, var(--night, #03091f)); z-index: 9; animation: hd-in 0.6s ease-out; }
 .tv-hadith[hidden] { display: none; }
 @keyframes hd-in { from { opacity: 0; } to { opacity: 1; } }
 .hd-in { max-width: 84vw; text-align: center; }

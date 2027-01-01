@@ -1,3 +1,4 @@
+@import './ramadan-theme.css';
 :root {
   /* Brand blues (from the Al-Furqan logo gradient) */
   --navy: #0a1f5c;
@@ -274,11 +275,6 @@ dialog code { background: var(--tint); padding: 0 4px; border-radius: 4px; font-
 .tt tr.today td.date .dn, .tt tr.today td.date .wd { color: var(--navy-deep); font-weight: 800; }
 
 /* Ramadan is printed in green, so it is not mistaken for a monthly timetable */
-.page[data-ramadan] {
-  --navy: #0b4a34; --navy-deep: #052e20; --blue: #0f7a52; --blue-bright: #14996a;
-  --accent: #4fd1a0; --accent-soft: #b9ecd6; --tint: #e9f6ef; --tint-2: #dcf0e5;
-  --fri: #d2ebdd; --fri-j: #abdac2; --line: #c5dacf; --line-col: #88a898; --table-ink: #17281f;
-}
 .page[data-ramadan] .tt th.sub:not(.j) { color: #34493f; }
 .page[data-ramadan] .tt th.sub.j, .page[data-ramadan] .tt th.sub.j:not(:last-child) { border-left-color: #a3c2b3; }
 .page[data-ramadan] .tt td.j { border-left-color: #a3c2b3; }

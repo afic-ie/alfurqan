@@ -89,7 +89,8 @@ app.innerHTML = `
 </div>
 <div class="tv-overlay" id="overlay" hidden></div>
 <div class="tv-hadith" id="hadith" hidden></div>`;
-const previewHadith = new URLSearchParams(location.search).get('preview') === 'hadith';
+const preview = new URLSearchParams(location.search).get('preview');
+const previewHadith = preview === 'hadith';
 
 fitBrandNames(app);
 const $ = (id: string) => document.getElementById(id)!;
@@ -134,6 +135,8 @@ function render() {
     // Ramadan strip: day number, suhoor/iftar, taraweeh; Eid greeting on the day.
     const rd = ramadanDates(pub.config);
     const ramEl = $('ram');
+    // Ramadan colours from the first fast to Eid day; ?preview=ramadan shows them any time.
+    document.body.toggleAttribute('data-ramadan', preview === 'ramadan' || ramadanDay(rd, t) !== null || isEid(rd, t));
     if (ramadanSeason(rd, t)) {
       const ram = pub.config.ramadan;
       const day = ramadanDay(rd, t);
