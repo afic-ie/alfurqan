@@ -88,3 +88,24 @@ function buildDayPlain(x: ReturnType<typeof ymd>) {
   return buildDay(x, DEFAULT_CONFIG);
 }
 import { buildDay } from '../src/engine/timetable';
+
+describe('Hijri dates around Ramadan', () => {
+  const show = (start: string, eid: string, m: number, d: number) => {
+    const c = cloneConfig(DEFAULT_CONFIG);
+    c.ramadan.start = start;
+    c.ramadan.eid = eid;
+    const h = buildDay(ymd(2027, m, d), c).hijri!;
+    return `${h.day} ${h.monthName}`;
+  };
+
+  it('counts a 30th fast, then Shawwal from Eid', () => {
+    expect(show('2027-02-08', '', 3, 9)).toBe('30 Ramadan');
+    expect(show('2027-02-08', '', 3, 10)).toBe('1 Shawwal');
+    expect(show('2027-02-08', '', 3, 11)).toBe('2 Shawwal');
+  });
+
+  it('follows a start one day later than the calendar', () => {
+    expect(show('2027-02-09', '', 2, 8)).toBe("30 Sha'ban");
+    expect(show('2027-02-09', '', 2, 9)).toBe('1 Ramadan');
+  });
+});
