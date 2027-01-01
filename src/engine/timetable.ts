@@ -3,8 +3,8 @@
 import { adhanTimes, type DayTimes } from './ifi';
 import { JAMAAT_PRAYERS, type Config, type JamaatPrayer } from './config';
 import { ruleJamaat, periodFor } from './jamaat';
-import { hijri, type HijriDate } from './hijri';
-import { firstFriday, ramadanDates, ramadanDay } from './ramadan';
+import type { HijriDate } from './hijri';
+import { firstFriday, mosqueHijri, ramadanDates, ramadanDay } from './ramadan';
 import {
   addDays, compare, daysInMonth, iso, isClockChangeDay, isSummerTime, parseTime, weekday, ymd, type Ymd,
 } from './time';
@@ -91,7 +91,7 @@ export function buildDay(x: Ymd, config: Config, overrides: Overrides = {}): Day
     weekday: wd,
     isFriday: wd === 5,
     clockChange: isClockChangeDay(x) ? (isSummerTime(x) ? 'forward' : 'back') : null,
-    hijri: config.showHijri ? hijri(x, config.hijriOffset) : null,
+    hijri: config.showHijri ? mosqueHijri(config, x) : null,
     adhan,
     jamaat,
     changed,

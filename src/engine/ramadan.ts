@@ -2,7 +2,7 @@
 // range the Ramadan timetable covers.
 
 import type { Config } from './config';
-import { hijri } from './hijri';
+import { hijri, HIJRI_MONTHS, HIJRI_MONTHS_AR, type HijriDate } from './hijri';
 import { addDays, compare, parseIso, weekday, type Ymd } from './time';
 
 export interface RamadanDates {
@@ -57,4 +57,27 @@ export function firstFriday(r: RamadanDates): Ymd {
   let d = r.start;
   while (weekday(d) !== 5) d = addDays(d, 1);
   return d;
+}
+
+/**
+ * The Hijri date to show: the calendar date, except around the Ramadan set in
+ * Settings, where the mosque's own first fast and Eid decide the count.
+ */
+export function mosqueHijri(config: Config, x: Ymd): HijriDate | null {
+  const base = hijri(x, config.hijriOffset);
+  const r = ramadanDates(config);
+  if (!base || !r) return base;
+  const on = (month: number, day: number): HijriDate => ({
+    day, month, year: r.year, monthName: HIJRI_MONTHS[month - 1], monthNameAr: HIJRI_MONTHS_AR[month - 1],
+  });
+  const fast = ramadanDay(r, x);
+  if (fast) return on(9, fast);
+  // Shawwal has at least 29 days, counted from Eid.
+  for (let i = 0; i < 29; i++) if (compare(x, addDays(r.eid, i)) === 0) return on(10, i + 1);
+  // The mosque started later than the calendar: still Sha'ban.
+  if (base.month === 9 && compare(x, r.start) < 0) {
+    const last = hijri(addDays(x, -base.day), config.hijriOffset);
+    if (last) return on(8, Math.min(30, last.day + base.day)); // a lunar month has no 31st
+  }
+  return base;
 }
