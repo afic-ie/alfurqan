@@ -22,6 +22,9 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      # The PDFs are an extra: if they fail, the prayer times must still publish.
+      - run: npx playwright install --with-deps chromium && npm run pdfs
+        continue-on-error: true
       - uses: actions/configure-pages@v5
         with:
           enablement: true
