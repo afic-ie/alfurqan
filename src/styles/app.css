@@ -387,22 +387,22 @@ dialog select { padding: 7px 9px; border: 1px solid var(--line); border-radius: 
   /* Safari and every iPhone browser ignore `@page { margin: 0 }` and print
      inside their own margins, so a full A4 sheet spills onto a second page.
      Their printable area is about 190mm x 250mm, shorter than A4 in shape,
-     so the sheet is laid out at 198mm x 256mm with tighter rows and prints
-     at 95.5%: 189mm x 244mm. */
+     so the sheet is laid out at 198mm x 261mm with tighter rows and prints
+     at 95.5%: 189mm x 249mm. Much taller risks a second page. */
   .apple-print .pages .page-wrap {
-    width: calc(198mm * 0.955); height: calc(256mm * 0.955); margin: 0 auto; overflow: hidden;
+    width: calc(198mm * 0.955); height: calc(261mm * 0.955); margin: 0 auto; overflow: hidden;
     break-inside: avoid; break-after: page; page-break-after: always;
   }
   .apple-print .pages .page-wrap:last-child { break-after: auto; page-break-after: auto; }
   .apple-print .pages .page-wrap .page {
-    width: 198mm; height: 256mm; padding: 0;
+    width: 198mm; height: 261mm; padding: 0;
     transform: scale(0.955); transform-origin: top left; break-after: auto; page-break-after: auto;
   }
   /* the Ramadan page has more on it, so it is laid out taller and scaled a little more */
-  .apple-print .pages .page-wrap .page[data-ramadan] { height: 276mm; margin-left: 6.8mm; transform: scale(0.886); }
-  .apple-print .page .tt tbody { --row: 5.8mm; }
-  .apple-print .page .tt tbody.rows-28 { --row: 6.4mm; }
-  .apple-print .page .tt tbody.rows-29 { --row: 6.2mm; }
-  .apple-print .page .tt tbody.rows-30 { --row: 6mm; }
-  .apple-print .page .tt tbody.rows-32 { --row: 5.55mm; }
+  .apple-print .pages .page-wrap .page[data-ramadan] { height: 276mm; margin-left: 5.1mm; transform: scale(0.903); }
+  .apple-print .page .tt tbody { --row: 5.96mm; }
+  .apple-print .page .tt tbody.rows-28 { --row: 6.58mm; }
+  .apple-print .page .tt tbody.rows-29 { --row: 6.37mm; }
+  .apple-print .page .tt tbody.rows-30 { --row: 6.17mm; }
+  .apple-print .page .tt tbody.rows-32 { --row: 5.7mm; }
 }
